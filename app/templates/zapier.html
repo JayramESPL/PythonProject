@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect Facebook</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero compact">
+      <div class="badge">Connect Facebook (Zapier)</div>
+      <h1>Use Zapier instead of Meta developer setup</h1>
+      <p>This keeps onboarding simple for realtors. Your assistant uses a private internal webhook behind the scenes.</p>
+    </section>
+
+    <section class="onboarding">
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">01</span>
+          <h3>Trigger</h3>
+          <p>Choose Facebook Lead Ads or your form tool as the Zap trigger.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">02</span>
+          <h3>Action</h3>
+          <p>Choose Webhooks by Zapier and use POST. Click below to copy your private connection URL.</p>
+          <button class="button secondary copy-trigger" data-copy="{{ private_url }}" type="button">Copy Private Zapier URL</button>
+        </article>
+        <article class="step">
+          <span class="step-number">03</span>
+          <h3>Payload</h3>
+          <p>Map your Facebook lead fields to this JSON structure.</p>
+        </article>
+      </div>
+
+      <div class="code-card">
+        <pre>{{ payload_example_json }}</pre>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.querySelectorAll(".copy-trigger").forEach((button) => {
+      button.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(button.dataset.copy || "");
+        button.textContent = "Copied";
+      });
+    });
+  </script>
+</body>
+</html>

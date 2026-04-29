@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Setup Complete</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero compact">
+      <div class="badge">Setup Complete</div>
+      <h1>{{ setup.full_name }}, your assistant is ready.</h1>
+      <p>Your private integrations are already generated internally. From here, connect your channels and start handling leads.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="{{ setup.dashboard_url }}">Open Lead Dashboard</a>
+        <a class="button secondary" href="{{ setup.settings_url }}">Open Settings</a>
+      </div>
+    </section>
+
+    <section class="onboarding">
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">01</span>
+          <h3>Connect Facebook (Zapier)</h3>
+          <p>Use the guided Zapier setup. Your private lead endpoint stays behind the scenes.</p>
+          <a class="button secondary" href="{{ setup.zapier_connect_url }}">Connect Facebook</a>
+        </article>
+        <article class="step">
+          <span class="step-number">02</span>
+          <h3>Connect SMS (Twilio)</h3>
+          <p>Add Twilio SID, auth token, and phone number in settings so the assistant can send replies for you.</p>
+          <a class="button secondary" href="/integrations/twilio?token={{ token }}">Connect SMS</a>
+        </article>
+        <article class="step">
+          <span class="step-number">03</span>
+          <h3>Connect Email</h3>
+          <p>Forward incoming lead emails to this private address:</p>
+          <code>{{ setup.inbound_email_address }}</code>
+          <a class="button secondary" href="/integrations/email?token={{ token }}">Connect Email</a>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

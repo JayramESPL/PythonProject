@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Lead Conversion Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="badge">Built for US Realtors</div>
+      <h1>More booked calls without extra work.</h1>
+      <p>
+        Connect Facebook through Zapier, plug in your Twilio number, add your Calendly link, and let the assistant
+        respond, qualify, follow up, and drive leads toward booking.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#onboarding">Start Setup</a>
+      </div>
+    </section>
+
+    <section class="onboarding" id="onboarding">
+      <div class="section-heading">
+        <span>3-step onboarding</span>
+        <h2>Simple, plug-and-play setup</h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <span class="step-number">01</span>
+          <h3>Connect Facebook (Zapier)</h3>
+          <p>Use a guided Zapier flow instead of setting up Meta developer webhooks yourself.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">02</span>
+          <h3>Connect SMS (Twilio)</h3>
+          <p>Add your Twilio credentials in settings so replies go out from your own number.</p>
+        </article>
+        <article class="step">
+          <span class="step-number">03</span>
+          <h3>Connect Email</h3>
+          <p>Use your unique forwarding address or SendGrid inbound parse to turn incoming emails into leads.</p>
+        </article>
+      </div>
+
+      <form class="form" method="post" action="/onboarding">
+        <label>
+          Full name
+          <input type="text" name="full_name" placeholder="Jordan Parker" required />
+        </label>
+        <label>
+          Business name
+          <input type="text" name="business_name" placeholder="Parker Realty Group" />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" placeholder="jordan@agency.com" required />
+        </label>
+        <label>
+          Calendly link
+          <input type="url" name="calendly_link" placeholder="https://calendly.com/..." />
+        </label>
+        <label>
+          Phone
+          <input type="text" name="phone" placeholder="+1 555 555 5555" />
+        </label>
+        <label class="full">
+          Short bio
+          <textarea name="bio" rows="4" placeholder="Trusted local realtor helping buyers and sellers move confidently."></textarea>
+        </label>
+        <button type="submit">Create My Assistant</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

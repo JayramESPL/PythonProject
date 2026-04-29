@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect SMS</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero compact">
+      <div class="badge">Connect SMS (Twilio)</div>
+      <h1>Use your own Twilio number</h1>
+      <p>Add your Twilio SID, auth token, and phone number in settings. Then use the private inbound messaging URL below in Twilio.</p>
+      <div class="hero-actions">
+        <a class="button secondary" href="/settings?token={{ token }}">Open Settings</a>
+      </div>
+    </section>
+
+    <section class="onboarding">
+      <article class="step">
+        <h3>Twilio inbound webhook</h3>
+        <p>Use this as the inbound Messaging webhook URL for your Twilio number.</p>
+        <button class="button secondary copy-trigger" data-copy="{{ private_url }}" type="button">Copy Private Twilio URL</button>
+      </article>
+    </section>
+  </main>
+  <script>
+    document.querySelectorAll(".copy-trigger").forEach((button) => {
+      button.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(button.dataset.copy || "");
+        button.textContent = "Copied";
+      });
+    });
+  </script>
+</body>
+</html>

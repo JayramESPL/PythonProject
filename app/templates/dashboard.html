@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lead Dashboard</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero compact">
+      <div class="badge">Lead Tracking</div>
+      <h1>{{ realtor.full_name }}</h1>
+      <p>Track value clearly: leads received, replies delivered, calls booked, and every conversation in one place.</p>
+      <div class="hero-card">
+        <div class="hero-metric">
+          <span>Leads received</span>
+          <strong>{{ metrics.leads_received }}</strong>
+        </div>
+        <div class="hero-metric">
+          <span>Replies sent</span>
+          <strong>{{ metrics.replies_sent }}</strong>
+        </div>
+        <div class="hero-metric">
+          <span>Calls booked</span>
+          <strong>{{ metrics.calls_booked }}</strong>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="button secondary" href="/settings?token={{ token }}">Open Settings</a>
+      </div>
+    </section>
+
+    <section class="onboarding">
+      <div class="toolbar">
+        <div>
+          <span class="toolbar-label">Automation</span>
+          <strong>{{ "Paused" if realtor.automation_paused else "Live" }}</strong>
+        </div>
+        <form method="post" action="/automation/toggle?token={{ token }}" class="inline-form">
+          <input type="hidden" name="automation_paused" value="{{ 'false' if realtor.automation_paused else 'true' }}">
+          <button type="submit">{{ "Resume AI Replies" if realtor.automation_paused else "Pause AI Replies" }}</button>
+        </form>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Lead</th>
+              <th>Status</th>
+              <th>Stage</th>
+              <th>Intent</th>
+              <th>Score</th>
+              <th>Manual</th>
+              <th>View</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for lead in leads %}
+            <tr>
+              <td>
+                <strong>{{ lead.name or lead.phone or lead.email or "Unknown lead" }}</strong>
+                <div class="meta">{{ lead.source }}</div>
+              </td>
+              <td>{{ lead.status_label }}</td>
+              <td>{{ lead.current_stage }}</td>
+              <td>{{ lead.intent or "unknown" }}</td>
+              <td>{{ lead.score }}</td>
+              <td>{{ "Yes" if lead.manual_takeover else "No" }}</td>
+              <td><a href="/leads/{{ lead.id }}?token={{ token }}">Conversation</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

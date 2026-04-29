@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conversation View</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero compact">
+      <div class="badge">Conversation View</div>
+      <h1>{{ lead.name or lead.phone or lead.email or "Lead" }}</h1>
+      <p>Status: {{ lead.status_label }} | Stage: {{ lead.current_stage }} | Score: {{ lead.score }}</p>
+      <div class="hero-actions">
+        <a class="button secondary" href="/dashboard?token={{ token }}">Back to Dashboard</a>
+      </div>
+    </section>
+
+    <section class="onboarding">
+      <div class="toolbar">
+        <div>
+          <span class="toolbar-label">Manual Takeover</span>
+          <strong>{{ "Active" if lead.manual_takeover else "Off" }}</strong>
+        </div>
+        <form method="post" action="/leads/takeover?token={{ token }}" class="inline-form">
+          <input type="hidden" name="lead_id" value="{{ lead.id }}">
+          <input type="hidden" name="manual_takeover" value="{{ 'false' if lead.manual_takeover else 'true' }}">
+          <button type="submit">{{ "Release to AI" if lead.manual_takeover else "Take Over Conversation" }}</button>
+        </form>
+      </div>
+
+      <div class="message-list">
+        {% for message in messages %}
+        <article class="message {{ message.direction|lower }}">
+          <span class="message-meta">{{ message.direction }} • {{ message.channel }} • {{ message.delivery_status }}</span>
+          <p>{{ message.body }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+</body>
+</html>

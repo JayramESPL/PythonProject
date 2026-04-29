@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero compact">
+      <div class="badge">Settings</div>
+      <h1>{{ realtor.full_name }}</h1>
+      <p>Manage the credentials and contact points that power your own assistant.</p>
+      <div class="hero-actions">
+        <a class="button secondary" href="/dashboard?token={{ token }}">Back to Dashboard</a>
+      </div>
+    </section>
+
+    <section class="onboarding">
+      <form class="form" method="post" action="/settings?token={{ token }}">
+        <label>
+          Full name
+          <input type="text" name="full_name" value="{{ realtor.full_name or '' }}" />
+        </label>
+        <label>
+          Business name
+          <input type="text" name="business_name" value="{{ realtor.business_name or '' }}" />
+        </label>
+        <label>
+          Phone
+          <input type="text" name="phone" value="{{ realtor.phone or '' }}" />
+        </label>
+        <label>
+          Notification email
+          <input type="email" name="notification_email" value="{{ realtor.notification_email or realtor.email or '' }}" />
+        </label>
+        <label>
+          Calendly link
+          <input type="url" name="calendly_link" value="{{ realtor.calendly_link or '' }}" />
+        </label>
+        <label class="full">
+          Bio
+          <textarea name="bio" rows="4">{{ realtor.bio or '' }}</textarea>
+        </label>
+        <label>
+          Twilio Account SID
+          <input type="text" name="twilio_account_sid" value="{{ realtor.twilio_account_sid or '' }}" />
+        </label>
+        <label>
+          Twilio Auth Token
+          <input type="password" name="twilio_auth_token" placeholder="Leave blank to keep current token" />
+        </label>
+        <label>
+          Twilio Phone Number
+          <input type="text" name="twilio_phone_number" value="{{ realtor.twilio_phone_number or '' }}" />
+        </label>
+        <label>
+          Private lead forwarding email
+          <input type="text" value="{{ realtor.inbound_email_address or '' }}" disabled />
+        </label>
+        <button type="submit">Save Settings</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect Email</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hero compact">
+      <div class="badge">Connect Email</div>
+      <h1>Forward lead emails into your assistant</h1>
+      <p>Give this forwarding address to any lead source or inbox rule. The system will map incoming email to your account automatically.</p>
+    </section>
+
+    <section class="onboarding">
+      <article class="step">
+        <h3>Your private lead email</h3>
+        <code>{{ realtor.inbound_email_address }}</code>
+        <p>Forward new lead emails here, or wire SendGrid inbound parse to your email webhook at the app level.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
